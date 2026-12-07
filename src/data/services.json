@@ -1,0 +1,81 @@
+{
+  "items": [
+    {
+      "id": "geotechnical",
+      "color": "#D8C596",
+      "photo": {
+        "src": "/geotech-field.webp",
+        "alt": "A field technician records notes beside labelled soil sample bags while a colleague drives a cone penetrometer into the ground"
+      },
+      "title": "Geotechnical investigations",
+      "lead": "Understanding ground conditions before design and construction.",
+      "intro": "Soil and rock characteristics, subsurface risks, and the data behind foundation and pavement decisions.",
+      "scope": [
+        "Site reconnaissance and investigation planning",
+        "Trial pits, borehole investigations and representative soil sampling",
+        "In-situ testing, including SPT and DCP where appropriate",
+        "Soil classification, bearing capacity and settlement assessment",
+        "Subgrade characterization and pavement materials assessment",
+        "Foundation recommendations and geotechnical reporting"
+      ],
+      "deliverables": "Investigation logs, site plans, laboratory test results, interpreted ground profiles, engineering parameters and recommendations appropriate to the project scope.",
+      "extra": {
+        "label": "Applications",
+        "text": "Buildings, roads, bridges, drainage structures, water infrastructure and other civil engineering developments."
+      },
+      "assurance": "Investigation methods and test requirements are defined with reference to the project specification and applicable engineering standards. Specialist testing and drilling arrangements are confirmed for each assignment."
+    },
+    {
+      "id": "surveys",
+      "color": "#B8734A",
+      "photo": {
+        "src": "/survey-gnss.webp",
+        "alt": "A surveyor holds a GNSS rover pole while a colleague checks field data on a rugged tablet"
+      },
+      "title": "Topographical and land surveys",
+      "lead": "Accurate spatial information for planning, design and delivery.",
+      "intro": "Dependable spatial information for infrastructure design, land development and construction activities.",
+      "scope": [
+        "Detailed topographical and engineering surveys",
+        "Control points, benchmarks and coordinate establishment",
+        "Road corridor, route alignment and cross-section surveys",
+        "Digital terrain models, contours and elevation mapping",
+        "GNSS/RTK and Total Station survey methods as appropriate",
+        "Construction setting-out and as-built surveys",
+        "GIS mapping and aerial survey support, subject to scope and approvals"
+      ],
+      "deliverables": "Survey control reports, coordinate schedules, topographical plans, longitudinal profiles, cross-sections, digital terrain models and compatible CAD/GIS data.",
+      "assurance": "Survey accuracy, coordinate reference systems, datum, coverage and output formats are agreed with the client. Regulated cadastral work is subject to applicable licensing requirements.",
+      "extra": {
+        "label": "",
+        "text": ""
+      }
+    },
+    {
+      "id": "environmental",
+      "color": "#7B8388",
+      "photo": {
+        "src": "/community-consult.webp",
+        "alt": "A facilitator takes notes while community members of different ages discuss a project together"
+      },
+      "title": "Environmental and social studies",
+      "lead": "Responsible infrastructure and sustainable development.",
+      "intro": "Environmental and social considerations built into infrastructure planning, with practical mitigation measures.",
+      "scope": [
+        "Environmental and social screening and baseline studies",
+        "Environmental and Social Impact Assessment (ESIA) support",
+        "Environmental and Social Management Plans (ESMP)",
+        "Stakeholder engagement and community consultation support",
+        "Environmental compliance monitoring and risk assessment",
+        "Occupational and community health and safety considerations",
+        "Climate vulnerability and resource management assessments"
+      ],
+      "deliverables": "Baseline information, impact and risk registers, mitigation measures, monitoring plans, consultation documentation and technical reports, as applicable.",
+      "assurance": "Assignments may be aligned with applicable national regulations and client requirements, including development partner environmental and social frameworks where specified. Statutory assessments are undertaken subject to relevant professional approvals.",
+      "extra": {
+        "label": "",
+        "text": ""
+      }
+    }
+  ]
+}

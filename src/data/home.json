@@ -1,0 +1,62 @@
+{
+  "seo": {
+    "title": "Tayo Design and Works | Engineering and infrastructure consultants",
+    "description": "Geotechnical investigations, topographical surveys, environmental and social studies and engineering advisory for infrastructure in Somalia and the wider region."
+  },
+  "hero": {
+    "headline": "Know the ground before you build on it.",
+    "sub": "Engineering and infrastructure consultants. Reliable field data, practical analysis and clear recommendations for projects in Somalia and the wider region.",
+    "disciplines": "Geotechnical investigations, topographical surveys, environmental and social studies, and engineering advisory.",
+    "image": {
+      "src": "/surveyors.webp",
+      "alt": "A surveyor sighting through a total station while a colleague with a tablet points out the next measurement point on site"
+    }
+  },
+  "about": {
+    "heading": "Technical knowledge for informed infrastructure decisions.",
+    "lede": "Tayo Design and Works (TDW) is an engineering and technical consultancy focused on geotechnical investigations, topographical surveying and environmental studies.",
+    "paragraphs": [
+      "We support infrastructure planning and development with reliable field data, practical analysis and clear technical recommendations.",
+      "Our approach connects site conditions with engineering requirements, helping clients understand constraints, manage technical risks and make informed decisions throughout the project lifecycle."
+    ],
+    "photo": {
+      "src": "/team-review.webp",
+      "alt": "Three engineers review a site plan together on a vehicle bonnet"
+    }
+  },
+  "services": {
+    "heading": "Three core disciplines, one team.",
+    "intro": "From ground investigation to spatial data to environmental safeguards, each service is scoped to your project and specification."
+  },
+  "integrated": {
+    "heading": "Complementary expertise across the infrastructure lifecycle.",
+    "note": "Complementary services are scoped according to available expertise, equipment, specialist partnerships and client requirements. The agreed proposal defines personnel, methodology, deliverables and limitations."
+  },
+  "sectors": {
+    "heading": "Supporting public and private infrastructure investment.",
+    "clientsHeading": "Clients we seek to serve"
+  },
+  "approach": {
+    "heading": "A structured process from requirements to technical outputs."
+  },
+  "quality": {
+    "heading": "Quality, safety and sustainability.",
+    "intro": "Principles that guide our professional service delivery.",
+    "frameworksHeading": "Applicable technical frameworks",
+    "frameworksNote": "Depending on the assignment, relevant specifications may include these. ISO 9001, ISO 14001 and ISO 45001 principles may inform management practices; this is not a claim of certification."
+  },
+  "contact": {
+    "heading": "Partner with Tayo.",
+    "tagline": "Reliable investigations. Practical recommendations. Responsible development.",
+    "photo": {
+      "src": "/partnership.webp",
+      "alt": "Two engineers shake hands on site while a colleague works on a laptop behind them"
+    },
+    "valueHeading": "Our value proposition",
+    "valueText": "An integrated approach to site investigations, surveying and environmental studies; a commitment to professional integrity; and a focus on clear, usable technical information that supports sound engineering decisions.",
+    "partnershipsHeading": "Technical partnerships",
+    "partnershipsText": "We welcome collaboration with engineering consultancies, specialist laboratories, surveying professionals and development organizations to deliver assignments requiring multidisciplinary expertise.",
+    "formHeading": "Project enquiries",
+    "formIntro": "For proposals, technical partnerships or project enquiries, tell us the location, scope, deliverables and timeline."
+  }
+}

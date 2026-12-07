@@ -1,0 +1,20 @@
+{
+  "principles": [
+    {
+      "title": "Our vision",
+      "text": "To become a trusted multidisciplinary engineering consultancy, recognized for technical excellence, integrity and sustainable infrastructure solutions."
+    },
+    {
+      "title": "Our mission",
+      "text": "To deliver reliable technical investigations, surveys and advisory services that contribute to safe, resilient and economically viable infrastructure."
+    }
+  ],
+  "values": [
+    "Technical excellence",
+    "Professional integrity",
+    "Safety",
+    "Accountability",
+    "Environmental responsibility",
+    "Client-focused delivery"
+  ]
+}

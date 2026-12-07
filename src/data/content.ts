@@ -1,11 +1,71 @@
-export const company = {
-  name: 'Tayo Design and Works',
-  short: 'TDW',
-  established: '2 February 2024',
-  email: 'tayodesignandworks1@gmail.com',
-  web: 'www.tayodesignandworks.com',
+// Site content. The text lives in the sibling *.json files, which are edited
+// through the CMS at /admin. This module just loads them and adds the few
+// derived values the templates need (photo sizes, anchor ids).
+import fs from 'node:fs';
+import path from 'node:path';
+
+import companyJson from './company.json';
+import homeJson from './home.json';
+import aboutValues from './about-values.json';
+import servicesJson from './services.json';
+import integratedJson from './integrated.json';
+import sectorsJson from './sectors.json';
+import clientsJson from './clients.json';
+import processJson from './process.json';
+import qualityJson from './quality.json';
+import frameworksJson from './frameworks.json';
+
+// ---- image helpers -------------------------------------------------------
+// The CMS stores only the image path and alt text. Width/height are read from
+// the file at build time so the editor never has to enter them (they prevent
+// layout shift while images load).
+type Size = { width?: number; height?: number };
+
+function readSize(file: string): Size {
+  try {
+    const b = fs.readFileSync(file);
+    // PNG
+    if (b.toString('ascii', 1, 4) === 'PNG') return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+    // WebP
+    if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+      const t = b.toString('ascii', 12, 16);
+      if (t === 'VP8X') return { width: 1 + b.readUIntLE(24, 3), height: 1 + b.readUIntLE(27, 3) };
+      if (t === 'VP8L') { const v = b.readUInt32LE(21); return { width: (v & 0x3fff) + 1, height: ((v >> 14) & 0x3fff) + 1 }; }
+      if (t === 'VP8 ') return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+    }
+    // JPEG
+    if (b[0] === 0xff && b[1] === 0xd8) {
+      let i = 2;
+      while (i < b.length) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1];
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { height: b.readUInt16BE(i + 5), width: b.readUInt16BE(i + 7) };
+        i += 2 + b.readUInt16BE(i + 2);
+      }
+    }
+  } catch { /* fall through */ }
+  return {};
+}
+
+export type Photo = { src: string; alt: string; width?: number; height?: number };
+const photo = (p: { src: string; alt?: string }): Photo => ({
+  src: p.src,
+  alt: p.alt ?? '',
+  ...readSize(path.join(process.cwd(), 'public', p.src.replace(/^\//, ''))),
+});
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// ---- exports used by the pages ------------------------------------------
+export const company = companyJson;
+export const home = {
+  ...homeJson,
+  hero: { ...homeJson.hero, image: photo(homeJson.hero.image) },
+  about: { ...homeJson.about, photo: photo(homeJson.about.photo) },
+  contact: { ...homeJson.contact, photo: photo(homeJson.contact.photo) },
 };
 
+// Section anchors: the ids are fixed because the navigation links to them.
 export const nav = [
   { href: '#about', label: 'Company' },
   { href: '#services', label: 'Services' },
@@ -15,110 +75,21 @@ export const nav = [
   { href: '#contact', label: 'Contact' },
 ];
 
-export const principles = [
-  { title: 'Our vision', text: 'To become a trusted multidisciplinary engineering consultancy, recognized for technical excellence, integrity and sustainable infrastructure solutions.' },
-  { title: 'Our mission', text: 'To deliver reliable technical investigations, surveys and advisory services that contribute to safe, resilient and economically viable infrastructure.' },
-];
+export const principles = aboutValues.principles;
+export const values = aboutValues.values;
 
-export const values = ['Technical excellence', 'Professional integrity', 'Safety', 'Accountability', 'Environmental responsibility', 'Client-focused delivery'];
+export const services = servicesJson.items.map((s) => ({
+  ...s,
+  id: s.id || slug(s.title),
+  photo: photo(s.photo),
+  // "extra" is optional: drop it when the editor leaves it blank
+  extra: s.extra?.label && s.extra?.text ? s.extra : undefined,
+}));
 
-export const services = [
-  {
-    id: 'geotechnical', color: '#D8C596',
-    photo: { src: '/geotech-field.webp', width: 900, height: 974, alt: 'A field technician records notes beside labelled soil sample bags while a colleague drives a cone penetrometer into the ground' },
-    title: 'Geotechnical investigations',
-    lead: 'Understanding ground conditions before design and construction.',
-    intro: 'Soil and rock characteristics, subsurface risks, and the data behind foundation and pavement decisions.',
-    scope: [
-      'Site reconnaissance and investigation planning',
-      'Trial pits, borehole investigations and representative soil sampling',
-      'In-situ testing, including SPT and DCP where appropriate',
-      'Soil classification, bearing capacity and settlement assessment',
-      'Subgrade characterization and pavement materials assessment',
-      'Foundation recommendations and geotechnical reporting',
-    ],
-    deliverables: 'Investigation logs, site plans, laboratory test results, interpreted ground profiles, engineering parameters and recommendations appropriate to the project scope.',
-    extra: { label: 'Applications', text: 'Buildings, roads, bridges, drainage structures, water infrastructure and other civil engineering developments.' },
-    assurance: 'Investigation methods and test requirements are defined with reference to the project specification and applicable engineering standards. Specialist testing and drilling arrangements are confirmed for each assignment.',
-  },
-  {
-    id: 'surveys', color: '#B8734A',
-    photo: { src: '/survey-gnss.webp', width: 845, height: 1013, alt: 'A surveyor holds a GNSS rover pole while a colleague checks field data on a rugged tablet' },
-    title: 'Topographical and land surveys',
-    lead: 'Accurate spatial information for planning, design and delivery.',
-    intro: 'Dependable spatial information for infrastructure design, land development and construction activities.',
-    scope: [
-      'Detailed topographical and engineering surveys',
-      'Control points, benchmarks and coordinate establishment',
-      'Road corridor, route alignment and cross-section surveys',
-      'Digital terrain models, contours and elevation mapping',
-      'GNSS/RTK and Total Station survey methods as appropriate',
-      'Construction setting-out and as-built surveys',
-      'GIS mapping and aerial survey support, subject to scope and approvals',
-    ],
-    deliverables: 'Survey control reports, coordinate schedules, topographical plans, longitudinal profiles, cross-sections, digital terrain models and compatible CAD/GIS data.',
-    assurance: 'Survey accuracy, coordinate reference systems, datum, coverage and output formats are agreed with the client. Regulated cadastral work is subject to applicable licensing requirements.',
-  },
-  {
-    id: 'environmental', color: '#7B8388',
-    photo: { src: '/community-consult.webp', width: 1100, height: 658, alt: 'A facilitator takes notes while community members of different ages discuss a project together' },
-    title: 'Environmental and social studies',
-    lead: 'Responsible infrastructure and sustainable development.',
-    intro: 'Environmental and social considerations built into infrastructure planning, with practical mitigation measures.',
-    scope: [
-      'Environmental and social screening and baseline studies',
-      'Environmental and Social Impact Assessment (ESIA) support',
-      'Environmental and Social Management Plans (ESMP)',
-      'Stakeholder engagement and community consultation support',
-      'Environmental compliance monitoring and risk assessment',
-      'Occupational and community health and safety considerations',
-      'Climate vulnerability and resource management assessments',
-    ],
-    deliverables: 'Baseline information, impact and risk registers, mitigation measures, monitoring plans, consultation documentation and technical reports, as applicable.',
-    assurance: 'Assignments may be aligned with applicable national regulations and client requirements, including development partner environmental and social frameworks where specified. Statutory assessments are undertaken subject to relevant professional approvals.',
-  },
-];
-
-export const integrated = [
-  { title: 'Engineering studies and design support', text: 'Feasibility studies, site suitability assessments, preliminary and detailed design support, technical specifications, cost estimates and independent review, through appropriately qualified specialists as required.' },
-  { title: 'Materials testing and quality assurance', text: 'Coordination of soil, aggregate, concrete and pavement testing; field density and compaction assessments; technical review of results and quality assurance documentation.' },
-  { title: 'Hydrology and water resources', text: 'Hydrological and hydraulic assessments, flood risk screening, drainage studies, groundwater investigation support and water infrastructure planning.' },
-  { title: 'Construction and project advisory', text: 'Construction supervision support, progress monitoring, quantity surveying, contract administration, technical inspections and handover support.' },
-];
-
-export const sectors = [
-  { title: 'Transport and urban infrastructure', text: 'Roads, bridges, municipal infrastructure, stormwater drainage and urban resilience.' },
-  { title: 'Buildings and public facilities', text: 'Commercial buildings, housing, schools, healthcare facilities and public institutions.' },
-  { title: 'Water and environmental infrastructure', text: 'Water supply, sanitation, flood protection and resource management.' },
-  { title: 'Energy and industrial development', text: 'Utility corridors, industrial sites, renewable energy and logistics facilities.' },
-];
-
-export const clients = [
-  'Government institutions and municipalities',
-  'International development organizations and UN agencies',
-  'Engineering consultants and contractors',
-  'NGOs and humanitarian organizations',
-  'Private developers and investors',
-];
-
-export const process = [
-  { title: 'Define', text: 'Confirm scope, objectives, site access, standards, deliverables and acceptance criteria.' },
-  { title: 'Plan', text: 'Prepare methodology, resource plan, schedule and health and safety arrangements.' },
-  { title: 'Investigate', text: 'Collect field data, perform surveys, coordinate sampling and document observations.' },
-  { title: 'Analyse', text: 'Review data quality, interpret results and develop practical recommendations.' },
-  { title: 'Verify', text: 'Undertake technical review, resolve inconsistencies and confirm deliverable completeness.' },
-  { title: 'Deliver', text: 'Submit agreed reports and digital outputs; address client comments and close the assignment.' },
-];
-
-export const quality = [
-  { title: 'Quality management', text: 'We aim to apply documented methodologies, traceable field records, appropriate equipment checks, technical review and controlled reporting throughout each assignment.' },
-  { title: 'Health and safety', text: 'Site-specific risk assessments, appropriate protective equipment, safe working procedures and incident reporting are central to our intended field operations.' },
-  { title: 'Environmental responsibility', text: 'We seek to minimize disturbance, manage sampling and waste responsibly, and integrate environmental and social risks into technical recommendations.' },
-];
-
-export const frameworks = ['ASTM', 'AASHTO', 'British Standards', 'Eurocodes', 'Client environmental and social requirements'];
-
-export const photos = {
-  about: { src: '/team-review.webp', width: 1100, height: 734, alt: 'Three engineers review a site plan together on a vehicle bonnet' },
-  contact: { src: '/partnership.webp', width: 1100, height: 861, alt: 'Two engineers shake hands on site while a colleague works on a laptop behind them' },
-};
+export const integrated = integratedJson.items;
+export const sectors = sectorsJson.items;
+export const clients = clientsJson.items;
+export const process_ = processJson.items;
+export { process_ as process };
+export const quality = qualityJson.items;
+export const frameworks = frameworksJson.items;

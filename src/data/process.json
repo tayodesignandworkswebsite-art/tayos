@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "title": "Define",
+      "text": "Confirm scope, objectives, site access, standards, deliverables and acceptance criteria."
+    },
+    {
+      "title": "Plan",
+      "text": "Prepare methodology, resource plan, schedule and health and safety arrangements."
+    },
+    {
+      "title": "Investigate",
+      "text": "Collect field data, perform surveys, coordinate sampling and document observations."
+    },
+    {
+      "title": "Analyse",
+      "text": "Review data quality, interpret results and develop practical recommendations."
+    },
+    {
+      "title": "Verify",
+      "text": "Undertake technical review, resolve inconsistencies and confirm deliverable completeness."
+    },
+    {
+      "title": "Deliver",
+      "text": "Submit agreed reports and digital outputs; address client comments and close the assignment."
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+# Content manager configuration (Decap CMS). Opened at /admin.
+# Sign-in is GitHub: only people with write access to the repository below can
+# log in and save. See CMS.md for the one-time setup.
+
+backend:
+  name: github
+  repo: tayodesignandworkswebsite-art/tayos
+  branch: main
+  base_url: https://www.tayodesignandworks.com   # where /api/auth lives (this site)
+  auth_endpoint: api/auth
+
+site_url: https://www.tayodesignandworks.com
+display_url: https://www.tayodesignandworks.com
+logo_url: /favicon.svg
+
+media_folder: public/uploads
+public_folder: /uploads
+locale: en
+publish_mode: simple        # "Publish" saves straight to the live site
+
+collections:
+  - name: site
+    label: Website content
+    editor: { preview: false }
+    files:
+      # ------------------------------------------------------------------
+      - name: company
+        label: Company details
+        file: src/data/company.json
+        fields:
+          - { name: name, label: Company name, widget: string }
+          - { name: short, label: Short name, widget: string, hint: "Shown in the logo, e.g. TDW" }
+          - { name: established, label: Established, widget: string, hint: "e.g. 2 February 2024" }
+          - { name: email, label: Contact email, widget: string, hint: "Enquiries from the form are sent here" }
+          - { name: web, label: Website address, widget: string }
+
+      # ------------------------------------------------------------------
+      - name: home
+        label: Home page text
+        file: src/data/home.json
+        fields:
+          - label: Search engine listing
+            name: seo
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Page title, widget: string }
+              - { name: description, label: Description, widget: text }
+          - label: Top of page
+            name: hero
+            widget: object
+            fields:
+              - { name: headline, label: Main headline, widget: string }
+              - { name: sub, label: Introduction, widget: text }
+              - { name: disciplines, label: Disciplines line, widget: text }
+              - label: Photo
+                name: image
+                widget: object
+                fields:
+                  - { name: src, label: Image, widget: image }
+                  - { name: alt, label: Describe the photo (for screen readers), widget: string }
+          - label: Company section
+            name: about
+            widget: object
+            collapsed: true
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: lede, label: Opening paragraph, widget: text, hint: "The founding date is added in front automatically (\"Established on ...\")." }
+              - { name: paragraphs, label: More paragraphs, widget: list, field: { name: text, label: Paragraph, widget: text } }
+              - label: Photo
+                name: photo
+                widget: object
+                fields:
+                  - { name: src, label: Image, widget: image }
+                  - { name: alt, label: Describe the photo, widget: string }
+          - label: Services section
+            name: services
+            widget: object
+            collapsed: true
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Introduction, widget: text }
+          - label: Complementary services section
+            name: integrated
+            widget: object
+            collapsed: true
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: note, label: Note below the list, widget: text }
+          - label: Sectors section
+            name: sectors
+            widget: object
+            collapsed: true
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: clientsHeading, label: Heading above the client list, widget: string }
+          - label: Approach section
+            name: approach
+            widget: object
+            collapsed: true
+            fields:
+              - { name: heading, label: Heading, widget: string }
+          - label: Quality section
+            name: quality
+            widget: object
+            collapsed: true
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Introduction, widget: text }
+              - { name: frameworksHeading, label: Heading above the standards list, widget: string }
+              - { name: frameworksNote, label: Note below the standards list, widget: text }
+          - label: Contact section
+            name: contact
+            widget: object
+            collapsed: true
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: tagline, label: Tagline, widget: string }
+              - label: Photo
+                name: photo
+                widget: object
+                fields:
+                  - { name: src, label: Image, widget: image }
+                  - { name: alt, label: Describe the photo, widget: string }
+              - { name: valueHeading, label: First heading, widget: string }
+              - { name: valueText, label: First paragraph, widget: text }
+              - { name: partnershipsHeading, label: Second heading, widget: string }
+              - { name: partnershipsText, label: Second paragraph, widget: text }
+              - { name: formHeading, label: Enquiry form heading, widget: string }
+              - { name: formIntro, label: Enquiry form introduction, widget: text }
+
+      # ------------------------------------------------------------------
+      - name: about-values
+        label: Vision, mission and values
+        file: src/data/about-values.json
+        fields:
+          - label: Vision and mission
+            name: principles
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - { name: values, label: Values, widget: list, field: { name: value, label: Value, widget: string } }
+
+      # ------------------------------------------------------------------
+      - name: services
+        label: Core services
+        file: src/data/services.json
+        fields:
+          - label: Services
+            label_singular: service
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: id, label: Link name, widget: hidden, required: false }
+              - { name: title, label: Service name, widget: string }
+              - { name: lead, label: One-line summary, widget: string }
+              - { name: intro, label: Introduction, widget: text }
+              - { name: scope, label: What we do (one item per line), widget: list, field: { name: item, label: Item, widget: string } }
+              - { name: deliverables, label: Typical deliverables, widget: text }
+              - label: Extra note (optional)
+                name: extra
+                widget: object
+                required: false
+                collapsed: true
+                hint: "Leave both boxes empty to hide it."
+                fields:
+                  - { name: label, label: Label, widget: string, required: false }
+                  - { name: text, label: Text, widget: text, required: false }
+              - { name: assurance, label: Technical assurance, widget: text }
+              - { name: color, label: Accent colour, widget: color, allowInput: true }
+              - label: Photo
+                name: photo
+                widget: object
+                fields:
+                  - { name: src, label: Image, widget: image }
+                  - { name: alt, label: Describe the photo, widget: string }
+
+      # ------------------------------------------------------------------
+      - name: integrated
+        label: Complementary services
+        file: src/data/integrated.json
+        fields:
+          - name: items
+            label: Services
+            label_singular: service
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Description, widget: text }
+
+      - name: sectors
+        label: Sectors
+        file: src/data/sectors.json
+        fields:
+          - name: items
+            label: Sectors
+            label_singular: sector
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Description, widget: text }
+
+      - name: clients
+        label: Clients we serve
+        file: src/data/clients.json
+        fields:
+          - { name: items, label: Clients, label_singular: client, widget: list, field: { name: client, label: Client type, widget: string } }
+
+      - name: process
+        label: Our process (steps)
+        file: src/data/process.json
+        fields:
+          - name: items
+            label: Steps (shown in order)
+            label_singular: step
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Step name, widget: string }
+              - { name: text, label: Description, widget: text }
+
+      - name: quality
+        label: Quality, safety and environment
+        file: src/data/quality.json
+        fields:
+          - name: items
+            label: Commitments
+            label_singular: commitment
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Description, widget: text }
+
+      - name: frameworks
+        label: Technical standards
+        file: src/data/frameworks.json
+        fields:
+          - { name: items, label: Standards, label_singular: standard, widget: list, field: { name: standard, label: Standard, widget: string } }

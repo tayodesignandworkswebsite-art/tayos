@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "title": "Transport and urban infrastructure",
+      "text": "Roads, bridges, municipal infrastructure, stormwater drainage and urban resilience."
+    },
+    {
+      "title": "Buildings and public facilities",
+      "text": "Commercial buildings, housing, schools, healthcare facilities and public institutions."
+    },
+    {
+      "title": "Water and environmental infrastructure",
+      "text": "Water supply, sanitation, flood protection and resource management."
+    },
+    {
+      "title": "Energy and industrial development",
+      "text": "Utility corridors, industrial sites, renewable energy and logistics facilities."
+    }
+  ]
+}
