@@ -1,0 +1,9 @@
+---
+const { n } = Astro.props;
+---
+<svg class="sicon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {n === 0 && <><path d="M4 40h56M10 40v14M54 40v14M12 40c6-20 34-20 40 0M32 24v16M21 28v12M43 28v12" /><path d="M4 54h56" stroke="#FF4B2B" /></>}
+  {n === 1 && <><path d="M10 56V22h22v34M32 56V10h22v46M4 56h56" /><path d="M17 30h8M17 38h8M17 46h8M39 20h8M39 28h8M39 36h8M39 44h8" stroke="#FF4B2B" /></>}
+  {n === 2 && <><path d="M32 6c10 14 16 22 16 30a16 16 0 0 1-32 0c0-8 6-16 16-30z" /><path d="M4 58c7-5 11-5 14 0s8 5 14 0 8-5 14 0 8 5 14 0" stroke="#FF4B2B" /></>}
+  {n === 3 && <><path d="M32 60V28M30 60h4M32 28L32 6M32 28l-20 12M32 28l20 12" /><circle cx="32" cy="28" r="3" fill="#FF4B2B" stroke="#FF4B2B" /></>}
+</svg>

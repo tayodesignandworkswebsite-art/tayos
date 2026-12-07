@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B2F3A" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <aside class="rail" aria-hidden="true">
+      <div class="ticks"></div>
+      <div class="pin" id="pin"><span data-depth>0.0</span><small>m</small></div>
+    </aside>
+    <div class="depth-pill" aria-hidden="true">Depth <span data-depth>0.0</span> m</div>
+    <div class="page"><slot /></div>
+    <script>
+      const MAX_DEPTH = 30;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const pin = document.getElementById('pin') as HTMLElement;
+      const readouts = document.querySelectorAll<HTMLElement>('[data-depth]');
+
+      // parallax: [selector, speed]; positive lags behind the scroll, negative moves ahead
+      const plx: [HTMLElement, number, number][] = [];
+      const add = (sel: string, speed: number, max = 9999) => document.querySelectorAll<HTMLElement>(sel).forEach((el) => plx.push([el, speed, max]));
+      if (!reduce) {
+        add('.hero > .contours', 0.28);
+        add('.approach > .contours', 0.18);
+        add('.log', -0.07, 60);
+        add('.art svg', 0.07, 10);
+      }
+
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const range = document.documentElement.scrollHeight - window.innerHeight;
+        const p = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+        pin.style.top = `${Math.max(p * 100, 3)}%`;
+        const d = (p * MAX_DEPTH).toFixed(1);
+        readouts.forEach((el) => (el.textContent = d));
+        const vh = window.innerHeight;
+        for (const [el, speed, max] of plx) {
+          const r = (el.closest('.hero, .approach, .art') ?? el).getBoundingClientRect();
+          if (r.bottom < -200 || r.top > vh + 200) continue;
+          const off = -((r.top + r.height / 2) - vh / 2) * speed;
+          el.style.setProperty('--p', `${Math.max(-max, Math.min(max, off)).toFixed(1)}px`);
+        }
+      };
+      const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
+
+      if (reduce) {
+        document.querySelectorAll<SVGSVGElement>('svg').forEach((s) => s.pauseAnimations?.());
+      } else {
+        // scroll reveal with stagger among siblings
+        const sel = '.head,.svc,.int-grid>div,.note-line,.sec-grid>div,.clients>*,.clients li,.steps li,.q-grid>.col,.fw,.c-grid>div,.c-grid>form,.pm>*,.about-grid>*,.values li';
+        document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
+          el.classList.add('rv');
+          el.style.setProperty('--i', String(Math.min([...(el.parentElement?.children ?? [])].indexOf(el), 6)));
+        });
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target as HTMLElement;
+          el.classList.add('in');
+          io.unobserve(el);
+          el.addEventListener('transitionend', (ev) => {
+            if (ev.target === el && ev.propertyName === 'transform') { el.classList.remove('rv', 'in'); el.style.removeProperty('--i'); }
+          });
+        }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

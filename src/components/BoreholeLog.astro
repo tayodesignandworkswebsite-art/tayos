@@ -1,0 +1,39 @@
+---
+const y0 = 56;       // ground level in SVG units
+const k = 38;        // units per metre
+const x = 74, w = 96;
+const layers = [
+  { a: 0,   b: 0.6, fill: '#4A3A2A', name: 'Topsoil',             n: '' },
+  { a: 0.6, b: 3.2, fill: '#D8C596', name: 'Silty sand',          n: 'SPT N 8' },
+  { a: 3.2, b: 7,   fill: '#B8734A', name: 'Stiff clay',          n: 'SPT N 14 to 31' },
+  { a: 7,   b: 9.6, fill: '#CFCBBE', name: 'Weathered limestone', n: 'SPT N 50+' },
+  { a: 9.6, b: 12,  fill: '#7B8388', name: 'Rock',                n: 'Cored' },
+];
+const ticks = Array.from({ length: 13 }, (_, i) => i);
+---
+<svg class="log" viewBox="0 0 420 540" role="img" aria-label="Illustrative borehole log showing topsoil, silty sand, stiff clay, weathered limestone and rock to 12 metres depth">
+  <line x1="40" x2="400" y1={y0} y2={y0} stroke="rgba(255,255,255,.5)" stroke-width="1.5" />
+  <g>
+    <line x1={x + w / 2} x2={x + w / 2} y1="6" y2={y0} stroke="#FF4B2B" stroke-width="4" />
+    <rect x={x + w / 2} y="6" width="22" height="13" fill="#FF4B2B" />
+  </g>
+  {ticks.map((m) => (
+    <g>
+      <line x1="56" x2={m % 2 === 0 ? 70 : 64} y1={y0 + m * k} y2={y0 + m * k} stroke="rgba(255,255,255,.5)" />
+      {m % 2 === 0 && <text class="depth-n" x="50" y={y0 + m * k + 3} text-anchor="end">{m}</text>}
+    </g>
+  ))}
+  <text class="cap" x="50" y="40" text-anchor="end">m</text>
+  <rect x={x - 1} y={y0} width={w + 2} height={12 * k} fill="none" stroke="rgba(255,255,255,.6)" />
+  {layers.map((l, i) => (
+    <g>
+      <rect class="layer" x={x} y={y0 + l.a * k} width={w} height={(l.b - l.a) * k} fill={l.fill} style={`animation-delay:${0.15 + i * 0.22}s`} />
+      <g class="note" style={`animation-delay:${0.9 + i * 0.22}s`}>
+        <line x1={x + w + 6} x2={x + w + 26} y1={y0 + ((l.a + l.b) / 2) * k} y2={y0 + ((l.a + l.b) / 2) * k} stroke="rgba(255,255,255,.5)" />
+        <text x={x + w + 32} y={y0 + ((l.a + l.b) / 2) * k + (l.n ? -2 : 4)}>{l.name}</text>
+        {l.n && <text class="depth-n" x={x + w + 32} y={y0 + ((l.a + l.b) / 2) * k + 12}>{l.n}</text>}
+      </g>
+    </g>
+  ))}
+  <text class="cap" x="40" y="530">Illustrative log. Not site data.</text>
+</svg>

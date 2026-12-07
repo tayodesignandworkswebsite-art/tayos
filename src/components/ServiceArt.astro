@@ -1,0 +1,35 @@
+---
+const { kind } = Astro.props;
+const caps = { geotechnical: 'Fig. 1  Borehole investigation', surveys: 'Fig. 2  Total station setup', environmental: 'Fig. 3  Baseline and monitoring' };
+---
+<figure class="art">
+  <svg viewBox="0 0 360 230" role="img" aria-label={caps[kind]}>
+    <defs><pattern id={`g-${kind}`} width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".07" /></pattern></defs>
+    <rect width="360" height="230" fill="#14485A" /><rect width="360" height="230" fill={`url(#g-${kind})`} />
+    {kind === 'geotechnical' && <>
+      <rect y="130" width="360" height="12" fill="#4A3A2A" /><rect y="142" width="360" height="42" fill="#D8C596" /><rect y="184" width="360" height="30" fill="#B8734A" /><rect y="214" width="360" height="16" fill="#7B8388" />
+      <rect x="56" y="114" width="96" height="14" rx="7" fill="#CFE3E8" /><rect x="66" y="92" width="52" height="22" fill="#fff" fill-opacity=".92" />
+      <rect x="116" y="34" width="8" height="82" fill="#CFE3E8" /><path d="M116 50l8 14-8 14 8 14-8 14M124 50l-8 14 8 14-8 14" stroke="#14485A" stroke-width="1.5" fill="none" />
+      <rect class="rod" x="118" y="116" width="4" height="72" fill="#FF4B2B" /><path d="M150 130l22-18 22 18z" fill="#4A3A2A" />
+      <rect x="222" y="98" width="100" height="24" rx="2" fill="#0B2F3A" stroke="#CFE3E8" /><rect x="228" y="104" width="20" height="12" fill="#D8C596" /><rect x="250" y="104" width="20" height="12" fill="#B8734A" /><rect x="272" y="104" width="20" height="12" fill="#CFCBBE" /><rect x="294" y="104" width="20" height="12" fill="#7B8388" />
+      <path d="M340 130v84M335 130h10M335 214h10" stroke="#fff" stroke-opacity=".7" /><text x="326" y="176" fill="#fff" fill-opacity=".7" font-size="9" text-anchor="end">12 m</text>
+    </>}
+    {kind === 'surveys' && <>
+      <path d="M0 190C60 150 120 142 180 158S300 122 360 142V230H0z" fill="#1E5A6E" />
+      <path d="M0 205C70 170 130 165 190 178S300 150 360 166M0 218C80 192 140 190 200 200S310 176 360 188" fill="none" stroke="#fff" stroke-opacity=".25" />
+      <path d="M110 98L90 172M110 98L112 176M110 98L132 170" stroke="#CFE3E8" stroke-width="3" /><rect x="99" y="76" width="22" height="22" rx="3" fill="#fff" fill-opacity=".92" /><rect x="102" y="62" width="16" height="12" fill="#CFE3E8" />
+      <path d="M280 176V92" stroke="#CFE3E8" stroke-width="3" /><path d="M280 80l8 10h-16z" fill="#FF4B2B" />
+      <path class="sight" d="M121 70L276 88" stroke="#FF4B2B" stroke-dasharray="6 5" stroke-width="1.8" /><text x="198" y="68" fill="#fff" font-size="11" text-anchor="middle">142.60 m</text>
+      <path d="M318 40v-20M312 28l6-10 6 10" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.5" /><text x="318" y="54" fill="#fff" fill-opacity=".8" font-size="10" text-anchor="middle">N</text>
+    </>}
+    {kind === 'environmental' && <>
+      <circle class="pulse" cx="290" cy="58" r="22" fill="#D8C596" />
+      <path d="M0 150C60 110 110 120 170 140S300 100 360 130V230H0z" fill="#1E5A6E" /><path d="M0 175C80 145 150 160 220 168S320 150 360 160V230H0z" fill="#2B7287" />
+      <path d="M230 150V80" stroke="#fff" stroke-width="3" stroke-linecap="round" /><g class="spin-b"><path d="M230 80L230 52M230 80l-22 12M230 80l22 12" stroke="#fff" stroke-width="3" stroke-linecap="round" /></g>
+      <g fill="#3F8F6B"><circle cx="70" cy="132" r="15" /><circle cx="98" cy="140" r="12" /><circle cx="44" cy="146" r="11" /></g><g stroke="#CFE3E8" stroke-width="3"><path d="M70 146v16M98 152v10M44 157v8" /></g>
+      <path d="M0 200c30-10 50 10 80 0s50-10 80 0 50 10 80 0 50-10 80 0 30 4 40 0" fill="none" stroke="#8FD3E8" stroke-width="9" stroke-linecap="round"><animate attributeName="d" dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M0 200c30-10 50 10 80 0s50-10 80 0 50 10 80 0 50-10 80 0 30 4 40 0;M0 200c30 10 50-10 80 0s50 10 80 0 50-10 80 0 50 10 80 0 30-4 40 0;M0 200c30-10 50 10 80 0s50-10 80 0 50 10 80 0 50-10 80 0 30 4 40 0" /></path>
+      <g class="sway2"><path d="M312 186v-26M322 186v-34M332 186v-22" stroke="#FF4B2B" stroke-width="3" stroke-linecap="round" /></g>
+    </>}
+    <text x="26" y="30" fill="#fff" fill-opacity=".8" font-size="11">{caps[kind]}</text>
+  </svg>
+</figure>

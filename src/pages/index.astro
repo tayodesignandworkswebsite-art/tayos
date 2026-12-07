@@ -1,0 +1,214 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BoreholeLog from '../components/BoreholeLog.astro';
+import Logo from '../components/Logo.astro';
+import Contours from '../components/Contours.astro';
+import Skyline from '../components/Skyline.astro';
+import SectorIcon from '../components/SectorIcon.astro';
+import { company, nav, principles, values, services, integrated, sectors, clients, process, quality, frameworks, photos } from '../data/content';
+---
+<Layout title="Tayo Design and Works | Engineering and infrastructure consultants" description="Geotechnical investigations, topographical surveys, environmental and social studies and engineering advisory for infrastructure in Somalia and the wider region.">
+
+  <header class="hero">
+    <Contours />
+    <div class="wrap top">
+      <Logo id="top" />
+      <nav aria-label="Main" id="mnav">
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+      <a class="btn primary" href="#contact">Send an enquiry</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
+    </div>
+    <div class="wrap hero-grid">
+      <div>
+        <h1>{'Know the ground before you build on it.'.split(' ').map((w, i) => <Fragment><span class="w" style={`--i:${i}`}>{w}</span>{' '}</Fragment>)}</h1>
+        <p class="sub">Engineering and infrastructure consultants. Reliable field data, practical analysis and clear recommendations for projects in Somalia and the wider region.</p>
+        <div class="cta">
+          <a class="btn primary" href="#services">See our services</a>
+          <a class="btn ghost" href="#approach">How we work</a>
+        </div>
+        <p class="disciplines">Geotechnical investigations, topographical surveys, environmental and social studies, and engineering advisory.</p>
+      </div>
+      <div class="hero-art">
+        <BoreholeLog />
+        <img class="crew" src="/surveyors.webp" width="900" height="1125" alt="A surveyor sighting through a total station while a colleague with a tablet points out the next measurement point on site" fetchpriority="high" />
+      </div>
+    </div>
+    <Skyline />
+  </header>
+
+  <main>
+    <section class="about" id="about">
+      <div class="wrap">
+        <div class="about-grid">
+          <div>
+            <h2>Technical knowledge for informed infrastructure decisions.</h2>
+            <figure class="photo wide" style="--c: var(--flag)">
+              <img src={photos.about.src} width={photos.about.width} height={photos.about.height} alt={photos.about.alt} loading="lazy" decoding="async" />
+            </figure>
+          </div>
+          <div class="body">
+            <p class="lede">Established on {company.established}, Tayo Design and Works (TDW) is an engineering and technical consultancy focused on geotechnical investigations, topographical surveying and environmental studies.</p>
+            <p>We support infrastructure planning and development with reliable field data, practical analysis and clear technical recommendations.</p>
+            <p>Our approach connects site conditions with engineering requirements, helping clients understand constraints, manage technical risks and make informed decisions throughout the project lifecycle.</p>
+          </div>
+        </div>
+        <div class="pm">
+          {principles.map((p) => <div><h3>{p.title}</h3><p>{p.text}</p></div>)}
+          <ul class="values" aria-label="Our values">
+            {values.map((v) => <li>{v}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="head">
+          <h2>Three core disciplines, one team.</h2>
+          <p>From ground investigation to spatial data to environmental safeguards, each service is scoped to your project and specification.</p>
+        </div>
+        {services.map((s) => (
+          <article class="svc" id={s.id} style={`--c:${s.color}`}>
+            <div class="strip" aria-hidden="true"></div>
+            <div>
+              <h3>{s.title}</h3>
+              <p class="lead">{s.lead}</p>
+              <p class="intro">{s.intro}</p>
+              <ul>{s.scope.map((i) => <li>{i}</li>)}</ul>
+            </div>
+            <div class="side">
+            <figure class="photo">
+              <img src={s.photo.src} width={s.photo.width} height={s.photo.height} alt={s.photo.alt} loading="lazy" decoding="async" />
+            </figure>
+            <dl>
+              <div><dt>Typical deliverables</dt><dd>{s.deliverables}</dd></div>
+              {s.extra && <div><dt>{s.extra.label}</dt><dd>{s.extra.text}</dd></div>}
+              <div><dt>Technical assurance</dt><dd>{s.assurance}</dd></div>
+            </dl></div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="integrated">
+      <div class="wrap">
+        <div class="head">
+          <h2>Complementary expertise across the infrastructure lifecycle.</h2>
+        </div>
+        <div class="int-grid">
+          {integrated.map((i) => <div><h3>{i.title}</h3><p>{i.text}</p></div>)}
+        </div>
+        <p class="note-line">Complementary services are scoped according to available expertise, equipment, specialist partnerships and client requirements. The agreed proposal defines personnel, methodology, deliverables and limitations.</p>
+      </div>
+    </section>
+
+    <section id="sectors">
+      <div class="wrap">
+        <div class="head">
+          <h2>Supporting public and private infrastructure investment.</h2>
+        </div>
+        <div class="sec-grid">
+          {sectors.map((s, i) => <div><SectorIcon n={i} /><h3>{s.title}</h3><p>{s.text}</p></div>)}
+        </div>
+        <div class="clients">
+          <h3>Clients we seek to serve</h3>
+          <ul>{clients.map((c) => <li>{c}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach" id="approach">
+      <Contours />
+      <div class="wrap">
+        <div class="head">
+          <h2>A structured process from requirements to technical outputs.</h2>
+        </div>
+        <ol class="steps">
+          {process.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section id="quality">
+      <div class="wrap">
+        <div class="head">
+          <h2>Quality, safety and sustainability.</h2>
+          <p>Principles that guide our professional service delivery.</p>
+        </div>
+        <div class="q-grid">
+          {quality.map((q) => <div class="col"><h3>{q.title}</h3><p>{q.text}</p></div>)}
+        </div>
+        <div class="fw">
+          <h3>Applicable technical frameworks</h3>
+          <ul>{frameworks.map((f) => <li>{f}</li>)}</ul>
+          <p>Depending on the assignment, relevant specifications may include these. ISO 9001, ISO 14001 and ISO 45001 principles may inform management practices; this is not a claim of certification.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap c-grid">
+        <div>
+          <h2>Partner with Tayo.</h2>
+          <p class="txt">Reliable investigations. Practical recommendations. Responsible development.</p>
+          <figure class="photo wide" style="--c: var(--flag)">
+            <img src={photos.contact.src} width={photos.contact.width} height={photos.contact.height} alt={photos.contact.alt} loading="lazy" decoding="async" />
+          </figure>
+          <h3>Our value proposition</h3>
+          <p>An integrated approach to site investigations, surveying and environmental studies; a commitment to professional integrity; and a focus on clear, usable technical information that supports sound engineering decisions.</p>
+          <h3>Technical partnerships</h3>
+          <p>We welcome collaboration with engineering consultancies, specialist laboratories, surveying professionals and development organizations to deliver assignments requiring multidisciplinary expertise.</p>
+          <dl class="info">
+            <dt>Company</dt><dd>{company.name} ({company.short})</dd>
+            <dt>Established</dt><dd>{company.established}</dd>
+            <dt>Focus</dt><dd>Engineering and technical consultancy</dd>
+            <dt>Email</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
+            <dt>Website</dt><dd>{company.web}</dd>
+          </dl>
+        </div>
+        <form id="enquiry" data-email={company.email}>
+          <h3>Project enquiries</h3>
+          <p>For proposals, technical partnerships or project enquiries, tell us the location, scope, deliverables and timeline.</p>
+          <label>Your name<input name="name" required autocomplete="name" /></label>
+          <label>Project location<input name="location" required /></label>
+          <label>Scope of work<textarea name="scope" required></textarea></label>
+          <label>Required deliverables<input name="deliverables" /></label>
+          <label>Indicative timeline<input name="timeline" /></label>
+          <button class="btn primary" type="submit">Open email draft</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="foot-brand"><Logo /><span>Engineering and technical consultancy</span></span>
+      <span>Established {company.established}</span>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.querySelector('.menu') as HTMLButtonElement;
+    const mnav = document.getElementById('mnav') as HTMLElement;
+    const setMenu = (o: boolean) => { btn.setAttribute('aria-expanded', String(o)); mnav.classList.toggle('open', o); };
+    btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+    mnav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+    document.addEventListener('click', (e) => { const t = e.target as Node; if (!mnav.contains(t) && !btn.contains(t)) setMenu(false); });
+
+    const form = document.getElementById('enquiry') as HTMLFormElement;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const body = [
+        `Name: ${d.get('name')}`,
+        `Project location: ${d.get('location')}`,
+        `Scope of work: ${d.get('scope')}`,
+        `Required deliverables: ${d.get('deliverables') || '-'}`,
+        `Indicative timeline: ${d.get('timeline') || '-'}`,
+      ].join('\n');
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Project enquiry')}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</Layout>
