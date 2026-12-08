@@ -1,0 +1,98 @@
+---
+// Transparent cut-out with its own animated backdrop. No filled card: the
+// animation is drawn with thin strokes, rings and dots that sit behind the
+// people, so the figure's silhouette is the only solid shape.
+// The backdrop is chosen from the image file name; unknown (CMS-uploaded)
+// images fall back to "rings".
+const { photo, wide = false, color = 'var(--flag)', variant } = Astro.props;
+const file = (photo.src.split('/').pop() || '').replace(/\.\w+$/, '');
+const map: Record<string, string> = {
+  'geotech-field': 'strata',
+  'survey-gnss': 'orbit',
+  'community-consult': 'voices',
+  'team-review': 'blueprint',
+  'partnership': 'link',
+  'surveyors': 'sight',
+};
+const v = variant || map[file] || 'rings';
+---
+<figure class={`photo ${wide ? 'wide' : ''} v-${v}`} style={`--c: ${color}`}>
+  <div class="stage" aria-hidden="true">
+    {v === 'strata' && (
+      <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+        <g class="strata">
+          <path d="M-20 120 Q 60 100 140 120 T 300 120 T 460 120" />
+          <path d="M-20 160 Q 60 140 140 160 T 300 160 T 460 160" />
+          <path d="M-20 200 Q 60 180 140 200 T 300 200 T 460 200" />
+          <path d="M-20 240 Q 60 220 140 240 T 300 240 T 460 240" />
+          <path d="M-20 280 Q 60 260 140 280 T 300 280 T 460 280" />
+        </g>
+        <g class="bore"><line x1="330" y1="20" x2="330" y2="300" /><circle cx="330" cy="20" r="5" /></g>
+        <g class="depth"><path d="M30 30V300M22 60h16M22 110h16M22 160h16M22 210h16M22 260h16" /></g>
+      </svg>
+    )}
+    {v === 'orbit' && (
+      <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+        <g class="orbits">
+          <ellipse cx="200" cy="150" rx="170" ry="60" />
+          <ellipse cx="200" cy="150" rx="170" ry="60" transform="rotate(60 200 150)" />
+          <ellipse cx="200" cy="150" rx="170" ry="60" transform="rotate(-60 200 150)" />
+        </g>
+        <g class="sats">
+          <g class="sat s1"><circle r="6" /></g>
+          <g class="sat s2"><circle r="6" /></g>
+          <g class="sat s3"><circle r="6" /></g>
+        </g>
+        <g class="ping"><circle cx="200" cy="150" r="30" /><circle cx="200" cy="150" r="30" /><circle cx="200" cy="150" r="30" /></g>
+      </svg>
+    )}
+    {v === 'voices' && (
+      <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+        <g class="waves"><circle cx="200" cy="170" r="40" /><circle cx="200" cy="170" r="40" /><circle cx="200" cy="170" r="40" /><circle cx="200" cy="170" r="40" /></g>
+        <g class="bubbles">
+          <rect class="b b1" x="40" y="60" width="70" height="42" rx="14" />
+          <rect class="b b2" x="290" y="40" width="76" height="44" rx="14" />
+          <rect class="b b3" x="320" y="150" width="52" height="34" rx="12" />
+          <rect class="b b4" x="22" y="150" width="54" height="34" rx="12" />
+        </g>
+      </svg>
+    )}
+    {v === 'blueprint' && (
+      <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+        <defs><pattern id={`g-${file}`} width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" /></pattern></defs>
+        <rect class="grid" x="0" y="0" width="400" height="320" fill={`url(#g-${file})`} />
+        <g class="draw">
+          <path pathLength="1" d="M40 250V70H170" />
+          <path pathLength="1" d="M230 70H360V250" />
+          <path pathLength="1" d="M70 280H330" />
+          <path pathLength="1" d="M60 110L170 200L270 120L350 190" />
+        </g>
+        <g class="dims"><path d="M40 40H360M40 34v12M360 34v12" /></g>
+      </svg>
+    )}
+    {v === 'link' && (
+      <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+        <g class="net">
+          <path id={`n1-${file}`} d="M50 90Q200 10 350 90" />
+          <path d="M50 90Q200 170 350 90" />
+          <path d="M50 230Q200 150 350 230" />
+          <path d="M50 230Q200 310 350 230" />
+        </g>
+        <g class="nodes"><circle cx="50" cy="90" r="6" /><circle cx="350" cy="90" r="6" /><circle cx="50" cy="230" r="6" /><circle cx="350" cy="230" r="6" /><circle cx="200" cy="160" r="8" /></g>
+        <g class="pulse"><circle r="4" class="p1" /><circle r="4" class="p2" /></g>
+      </svg>
+    )}
+    {v === 'sight' && (
+      <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+        <g class="sweep"><path d="M200 260L40 90M200 260L360 90" /><path d="M120 150A110 110 0 0 1 280 150" /></g>
+        <g class="cross"><circle cx="200" cy="140" r="46" /><path d="M200 80v120M140 140h120" /></g>
+      </svg>
+    )}
+    {v === 'rings' && (
+      <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+        <g class="waves"><circle cx="200" cy="170" r="40" /><circle cx="200" cy="170" r="40" /><circle cx="200" cy="170" r="40" /></g>
+      </svg>
+    )}
+  </div>
+  <img src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+</figure>

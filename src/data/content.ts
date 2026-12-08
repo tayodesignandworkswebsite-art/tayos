@@ -72,7 +72,7 @@ export const nav = [
   { href: '#sectors', label: 'Sectors' },
   { href: '#approach', label: 'Approach' },
   { href: '#quality', label: 'Quality' },
-  { href: '#contact', label: 'Contact' },
+  { href: `mailto:${company.email}`, label: 'Contact' },
 ];
 
 export const principles = aboutValues.principles;

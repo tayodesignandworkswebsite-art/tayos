@@ -317,9 +317,71 @@ input, textarea { transition: border-color .2s, outline-color .2s; }
   .hero-grid { z-index: 0; }
 }
 
-/* photo panels: transparent cut-outs standing on a deep-teal field, accent line underneath */
-.photo { margin: 0; position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 5 / 4; padding: 1.25rem 1rem 0; border-radius: 4px 4px 0 0; border-bottom: 6px solid var(--c, var(--flag)); background: radial-gradient(120% 90% at 50% 100%, #24697F 0%, #14485A 55%, #0B2F3A 100%); box-shadow: 0 24px 40px -28px rgba(11,47,58,.7); }
-.photo img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 18px 24px rgba(0,0,0,.3)); }
+/* photo panels: transparent cut-outs, no filled card. An animated line-art stage sits behind each one. */
+.photo { margin: 0; position: relative; display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 5 / 4; padding: 1.25rem 1rem 0; isolation: isolate; --ink-a: #14485A; }
+.photo::after { content: ''; position: absolute; left: 6%; right: 6%; bottom: 0; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--c, var(--flag)) 20%, var(--c, var(--flag)) 80%, transparent); z-index: 1; }
+.photo img { position: relative; z-index: 1; display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 14px 16px rgba(11,47,58,.28)); }
+.photo .stage { position: absolute; inset: 0; z-index: 0; pointer-events: none; color: var(--ink-a); }
+.photo .stage svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.photo .stage svg * { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.photo .stage svg { opacity: .55; }
+.v-strata .bore line, .v-blueprint .draw path { vector-effect: none; }
+
+/* 1 strata (geotechnical): soil layers undulate while a drill line bores down */
+.v-strata .strata path { stroke: var(--c); stroke-width: 2.4; animation: strata 6s ease-in-out infinite alternate; }
+.v-strata .strata path:nth-child(2) { animation-delay: -1.2s; } .v-strata .strata path:nth-child(3) { animation-delay: -2.4s; }
+.v-strata .strata path:nth-child(4) { animation-delay: -3.6s; } .v-strata .strata path:nth-child(5) { animation-delay: -4.8s; }
+.v-strata .bore line { stroke-dasharray: 280; stroke-dashoffset: 280; animation: bore-down 4s ease-in-out infinite; }
+.v-strata .bore circle { stroke: var(--c); animation: bore-pt 4s ease-in-out infinite; }
+.v-strata .depth path { opacity: .6; }
+@keyframes strata { from { transform: translateY(-9px); } to { transform: translateY(9px); } }
+@keyframes bore-down { 0% { stroke-dashoffset: 280; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes bore-pt { 0% { transform: translateY(0); } 60%, 100% { transform: translateY(280px); } }
+
+/* 2 orbit (GNSS): satellites circle the rover and signal rings pulse out */
+.v-orbit .orbits ellipse { stroke-dasharray: 3 7; }
+.v-orbit .sat circle { fill: var(--c); stroke: none; }
+.v-orbit .sat { offset-rotate: 0deg; offset-path: path('M30 150a170 60 0 1 0 340 0a170 60 0 1 0 -340 0'); animation: orbit-run 9s linear infinite; }
+.v-orbit .sat.s2 { animation-duration: 12s; animation-direction: reverse; offset-path: path('M60 110a150 90 0 1 0 280 90a150 90 0 1 0 -280 -90'); }
+.v-orbit .sat.s3 { animation-duration: 15s; animation-delay: -5s; }
+.v-orbit .ping circle { stroke: var(--c); transform-origin: 200px 150px; animation: ping 3.6s ease-out infinite; opacity: 0; }
+.v-orbit .ping circle:nth-child(2) { animation-delay: 1.2s; } .v-orbit .ping circle:nth-child(3) { animation-delay: 2.4s; }
+@keyframes orbit-run { to { offset-distance: 100%; } }
+@keyframes ping { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(5.5); opacity: 0; } }
+
+/* 3 voices (community): speech ripples radiate and bubbles drift upward */
+.v-voices .waves circle { stroke: var(--c); transform-origin: 200px 170px; animation: ping 5s ease-out infinite; opacity: 0; }
+.v-voices .waves circle:nth-child(2) { animation-delay: 1.25s; } .v-voices .waves circle:nth-child(3) { animation-delay: 2.5s; } .v-voices .waves circle:nth-child(4) { animation-delay: 3.75s; }
+.v-voices .b { stroke-width: 2; animation: float 5s ease-in-out infinite alternate; }
+.v-voices .b2 { animation-delay: -1.5s; } .v-voices .b3 { animation-delay: -3s; stroke: var(--c); } .v-voices .b4 { animation-delay: -2s; stroke: var(--c); }
+@keyframes float { from { transform: translateY(8px); opacity: .5; } to { transform: translateY(-12px); opacity: 1; } }
+
+/* 4 blueprint (site plan review): grid pans while plan lines draw themselves */
+.v-blueprint .grid { stroke: none; }
+.v-blueprint pattern path { stroke: currentColor; stroke-width: 1; opacity: .35; fill: none; }
+.v-blueprint .grid { animation: pan 6s linear infinite; }
+.v-blueprint .draw path { stroke: var(--c); stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 6s ease-in-out infinite; }
+.v-blueprint .draw path:nth-child(2) { animation-delay: .6s; } .v-blueprint .draw path:nth-child(3) { animation-delay: 1.2s; } .v-blueprint .draw path:nth-child(4) { animation-delay: 1.8s; }
+.v-blueprint .dims path { stroke-dasharray: 8 6; animation: dash 1.2s linear infinite; }
+@keyframes pan { to { transform: translate(32px, 32px); } }
+@keyframes draw { 0% { stroke-dashoffset: 1; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+
+/* 5 link (partnership): corridors connect nodes and a pulse travels the link */
+.v-link .net path { stroke-dasharray: 5 7; animation: dash 1.4s linear infinite; }
+.v-link .nodes circle { stroke: var(--c); stroke-width: 2.2; transform-origin: center; transform-box: fill-box; animation: node 2.4s ease-in-out infinite alternate; }
+.v-link .nodes circle:nth-child(odd) { animation-delay: -1.2s; }
+.v-link .pulse circle { fill: var(--c); stroke: none; offset-path: path('M50 90Q200 10 350 90'); animation: orbit-run 3.6s linear infinite; }
+.v-link .pulse .p2 { offset-path: path('M50 230Q200 310 350 230'); animation-delay: -1.8s; }
+@keyframes node { to { transform: scale(1.5); } }
+
+/* 6 sight (total station): sight lines sweep and the crosshair breathes */
+.v-sight .sweep { transform-origin: 200px 260px; animation: sweep 6s ease-in-out infinite alternate; }
+.v-sight .sweep path { stroke: var(--c); stroke-dasharray: 6 6; }
+.v-sight .cross { transform-origin: 200px 140px; animation: node 2.8s ease-in-out infinite alternate; }
+@keyframes sweep { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+
+.v-rings .waves circle { stroke: var(--c); transform-origin: 200px 170px; animation: ping 5s ease-out infinite; opacity: 0; }
+.v-rings .waves circle:nth-child(2) { animation-delay: 1.7s; } .v-rings .waves circle:nth-child(3) { animation-delay: 3.4s; }
 .photo.wide { aspect-ratio: 3 / 2; margin-top: 2.5rem; }
 .contact .photo.wide { aspect-ratio: 4 / 3; margin-top: 2rem; }
 @media (max-width: 720px) { .photo, .photo.wide, .contact .photo.wide { aspect-ratio: 4 / 3.4; } }

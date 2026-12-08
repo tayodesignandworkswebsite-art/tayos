@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import BoreholeLog from '../components/BoreholeLog.astro';
+import Photo from '../components/Photo.astro';
 import Logo from '../components/Logo.astro';
 import Contours from '../components/Contours.astro';
 import Skyline from '../components/Skyline.astro';
@@ -16,7 +17,7 @@ import { company, home, nav, principles, values, services, integrated, sectors, 
       <nav aria-label="Main" id="mnav">
         {nav.map((n) => <a href={n.href}>{n.label}</a>)}
       </nav>
-      <a class="btn primary" href="#contact">Send an enquiry</a>
+      <a class="btn primary" href={`mailto:${company.email}`}>Send an enquiry</a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
     </div>
     <div class="wrap hero-grid">
@@ -43,9 +44,7 @@ import { company, home, nav, principles, values, services, integrated, sectors, 
         <div class="about-grid">
           <div>
             <h2>{home.about.heading}</h2>
-            <figure class="photo wide" style="--c: var(--flag)">
-              <img src={home.about.photo.src} width={home.about.photo.width} height={home.about.photo.height} alt={home.about.photo.alt} loading="lazy" decoding="async" />
-            </figure>
+            <Photo photo={home.about.photo} wide />
           </div>
           <div class="body">
             <p class="lede">Established on {company.established}, {home.about.lede}</p>
@@ -77,9 +76,7 @@ import { company, home, nav, principles, values, services, integrated, sectors, 
               <ul>{s.scope.map((i) => <li>{i}</li>)}</ul>
             </div>
             <div class="side">
-            <figure class="photo">
-              <img src={s.photo.src} width={s.photo.width} height={s.photo.height} alt={s.photo.alt} loading="lazy" decoding="async" />
-            </figure>
+            <Photo photo={s.photo} color={s.color} />
             <dl>
               <div><dt>Typical deliverables</dt><dd>{s.deliverables}</dd></div>
               {s.extra && <div><dt>{s.extra.label}</dt><dd>{s.extra.text}</dd></div>}
@@ -151,9 +148,7 @@ import { company, home, nav, principles, values, services, integrated, sectors, 
         <div>
           <h2>{home.contact.heading}</h2>
           <p class="txt">{home.contact.tagline}</p>
-          <figure class="photo wide" style="--c: var(--flag)">
-            <img src={home.contact.photo.src} width={home.contact.photo.width} height={home.contact.photo.height} alt={home.contact.photo.alt} loading="lazy" decoding="async" />
-          </figure>
+          <Photo photo={home.contact.photo} wide />
           <h3>{home.contact.valueHeading}</h3>
           <p>{home.contact.valueText}</p>
           <h3>{home.contact.partnershipsHeading}</h3>
