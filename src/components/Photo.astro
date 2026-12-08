@@ -60,14 +60,11 @@ const v = variant || map[file] || 'rings';
     {v === 'blueprint' && (
       <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
         <defs><pattern id={`g-${file}`} width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" /></pattern></defs>
-        <rect class="grid" x="0" y="0" width="400" height="320" fill={`url(#g-${file})`} />
+        <rect class="grid" x="-64" y="-64" width="528" height="448" fill={`url(#g-${file})`} />
         <g class="draw">
-          <path pathLength="1" d="M40 250V70H170" />
-          <path pathLength="1" d="M230 70H360V250" />
-          <path pathLength="1" d="M70 280H330" />
           <path pathLength="1" d="M60 110L170 200L270 120L350 190" />
+          <path pathLength="1" d="M90 240L170 160L250 230L330 140" />
         </g>
-        <g class="dims"><path d="M40 40H360M40 34v12M360 34v12" /></g>
       </svg>
     )}
     {v === 'link' && (
