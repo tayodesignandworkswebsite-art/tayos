@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ContactFab from '../components/ContactFab.astro';
 const { title, description } = Astro.props;
 ---
 <!doctype html>
@@ -23,6 +24,7 @@ const { title, description } = Astro.props;
     </aside>
     <div class="depth-pill" aria-hidden="true">Depth <span data-depth>0.0</span> m</div>
     <div class="page"><slot /></div>
+    <ContactFab />
     <script>
       const MAX_DEPTH = 30;
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

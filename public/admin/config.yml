@@ -32,6 +32,7 @@ collections:
           - { name: short, label: Short name, widget: string, hint: "Shown in the logo, e.g. TDW" }
           - { name: established, label: Established, widget: string, hint: "e.g. 2 February 2024" }
           - { name: email, label: Contact email, widget: string, hint: "Enquiries from the form are sent here" }
+          - { name: phone, label: Phone / WhatsApp number, widget: string, hint: "International format, e.g. +254799591552. Used by the floating contact button" }
           - { name: web, label: Website address, widget: string }
 
       # ------------------------------------------------------------------
