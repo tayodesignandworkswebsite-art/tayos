@@ -157,6 +157,8 @@ import { company, home, nav, principles, values, services, integrated, sectors, 
             <dt>Company</dt><dd>{company.name} ({company.short})</dd>
             <dt>Established</dt><dd>{company.established}</dd>
             <dt>Focus</dt><dd>Engineering and technical consultancy</dd>
+            <dt>Address</dt><dd>{company.address}</dd>
+            <dt>Phone</dt><dd><a href={`tel:${company.phone}`}>{company.phone}</a></dd>
             <dt>Email</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
             <dt>Website</dt><dd>{company.web}</dd>
           </dl>
@@ -178,7 +180,7 @@ import { company, home, nav, principles, values, services, integrated, sectors, 
   <footer>
     <div class="wrap">
       <span class="foot-brand"><Logo /><span>Engineering and technical consultancy</span></span>
-      <span>Established {company.established}</span>
+      <span>{company.address}</span>
     </div>
   </footer>
 
